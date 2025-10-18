@@ -1,8 +1,13 @@
-import { Formik } from "formik";
-import { validateSchema } from "./schema/FormsValidation";
+import { Formik, Field, ErrorMessage, Form } from "formik";
+import { validateSchema } from "./schema/FormsValidation.js";
+import { FaEyeSlash, FaEye } from "react-icons/fa";
 import "./App.css";
+import { useState } from "react";
 
 function App() {
+  let [shnowAndHide, setShowAndHide] = useState(false);
+  let [shnowAndHidePass, setShowAndHidePass] = useState(false);
+
   return (
     <>
       <div className="main">
@@ -12,42 +17,82 @@ function App() {
             name: "",
             surname: "",
             password: "",
-            confirmPassword:"",
-            // email: "",
+            confirmPassword: "",
+            email: "",
           }}
           onSubmit={(values) => console.log(values)}
           validationSchema={validateSchema}
         >
-          {({ values, handleChange, handleSubmit, errors, touched }) => (
-            <form onSubmit={handleSubmit} className="form">
-              <label>Name</label>
-              <input value={values.name} onChange={handleChange} name="name" placeholder="Enter your name"/>
-              {errors.name && touched.name && (<p className="error">{errors.name}</p>)}
+          <Form className="form">
+            <label>Name</label>
+            <Field name="name" placeholder="Enter your name" />
 
-              <label>Surname</label>
-              <input value={values.surname} onChange={handleChange} name="surname" placeholder="Enter your surname"/>
-              {errors.surname && touched.surname && (<p className="error">{errors.surname}</p>
+            <ErrorMessage name="name">
+              {(msg) => <p className="error">{msg}</p>}
+            </ErrorMessage>
+
+            <label>Surname</label>
+            <Field name="surname" placeholder="Enter your surname" />
+            <ErrorMessage name="surname">
+              {(msg) => <p className="error">{msg}</p>}
+            </ErrorMessage>
+
+            <label>Password</label>
+
+            <div className="parent">
+              <Field
+                name="password"
+                placeholder="Enter your password"
+                type={shnowAndHide ? "text" : "password"}
+              />
+              {shnowAndHide ? (
+                <FaEye
+                  onClick={() => setShowAndHide(false)}
+                  className="eyeIcon"
+                />
+              ) : (
+                <FaEyeSlash
+                  onClick={() => setShowAndHide(true)}
+                  className="eyeIcon"
+                />
               )}
+            </div>
 
-              <label>Password</label>
-              {/* type="password" */}
-              <input  value={values.password} onChange={handleChange} name="password" placeholder="Enter your password"/>
-              {errors.password && touched.password && (<p className="error">{errors.password}</p>
+            <ErrorMessage name="password">
+              {(msg) => <p className="error">{msg}</p>}
+            </ErrorMessage>
+
+            <label>Re-enter</label>
+            <div className="parent">
+              <Field
+                name="confirmPassword"
+                placeholder="Re-Enter your password"
+                type={shnowAndHidePass ? "text" : "password"}
+              />
+              {shnowAndHidePass ? (
+                <FaEye
+                  onClick={() => setShowAndHidePass(false)}
+                  className="eyeIcon"
+                />
+              ) : (
+                <FaEyeSlash
+                  onClick={() => setShowAndHidePass(true)}
+                  className="eyeIcon"
+                />
               )}
+            </div>
+            <ErrorMessage name="confirmPassword">
+              {(msg) => <p className="error">{msg}</p>}
+            </ErrorMessage>
 
-               <label>Re-enter</label>
-              <input  value={values.confirmPassword} onChange={handleChange} name="confirmPassword" placeholder="Re-enter your password"/>
-              {errors.confirmPassword && touched.confirmPassword && (<p className="error">{errors.confirmPassword}</p>
-              )}
+            <label>Email</label>
+            <Field name="email" placeholder="Enter your email" />
+            <ErrorMessage name="email">
+              {(msg) => <p className="error">{msg}</p>}
+            </ErrorMessage>
 
-              <label>Email</label>
-              <input value={values.email} onChange={handleChange} name="email" placeholder="Enter your Email"/>
-              {errors.email && touched.email && (<p className="error">{errors.email}</p>
-              )}
-
-              <button type="submit">Login</button>
-            </form>
-          )}
+            <button type="submit">Login</button>
+          </Form>
         </Formik>
       </div>
     </>
